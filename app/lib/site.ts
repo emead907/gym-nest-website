@@ -19,6 +19,9 @@ export const SOCIAL = {
   supernova: "https://www.instagram.com/supernova_idaho/",
 };
 
+/** Our other gym. Linked from the footer, home page and class finder. */
+export const OTHER_GYM = { town: "Eagle", name: "The Gym Nest Eagle", url: "https://thegymnesteagle.com", street: "17 N Fisher Park Way" };
+
 export const GYM = {
   name: "Nampa",
   street: "849 S. Rising Sun Dr",

@@ -5,7 +5,7 @@ import { Faq } from "./components/Faq";
 import { Cta } from "./components/Cta";
 import { JsonLd } from "./components/JsonLd";
 import { NO_RISK_HREF, NoRiskLink } from "./components/NoRiskLink";
-import { GYM, PHONE, PHONE_HREF, PROGRAMS, PROGRAM_KEYS, programPath } from "./lib/site";
+import { GYM, OTHER_GYM, PHONE, PHONE_HREF, PROGRAMS, PROGRAM_KEYS, programPath } from "./lib/site";
 import { faqSchema, graph, pageMeta } from "./lib/seo";
 
 export const revalidate = 600;
@@ -159,6 +159,10 @@ export default async function Home() {
             <a href={GYM.mapsUrl} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-navy px-7 font-extrabold text-white hover:bg-navy-dark"><MapPin aria-hidden className="h-5 w-5" />Directions</a>
             <a href={PHONE_HREF} className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-navy px-7 font-extrabold text-navy hover:bg-aqua-tint"><Phone aria-hidden className="h-5 w-5" />{PHONE}</a>
           </div>
+          <p className="mt-6 rounded-2xl bg-orchid-tint px-5 py-4 text-ink">
+            <strong className="text-navy">Closer to {OTHER_GYM.town}?</strong> Our {OTHER_GYM.town} gym is at {OTHER_GYM.street}.{" "}
+            <a href={OTHER_GYM.url} className="font-extrabold text-navy underline underline-offset-4">Visit {OTHER_GYM.name} →</a>
+          </p>
         </div>
         <iframe title="Map to The Gym Nest Nampa" src={GYM.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-80 w-full rounded-3xl border border-line" />
       </section>
