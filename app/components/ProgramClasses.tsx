@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CalendarDays, Clock, X } from "lucide-react";
-import { COMMITMENT, PARENT_PORTAL_URL, PHONE, PHONE_HREF, commitmentPrice } from "../lib/site";
+import { PARENT_PORTAL_URL, PHONE, PHONE_HREF } from "../lib/site";
 import { TrialForm, type TrialMode } from "./TrialForm";
 
 export interface Slot { id: string; day: string; time: string; when: string; openings: number | null; tuition: number | null; regLink: string }
@@ -32,7 +32,6 @@ export function ProgramClasses({ cards }: { cards: ProgramCard[] }) {
         {cards.map((c, i) => {
           const a = ACCENTS[i % ACCENTS.length];
           const price = priceLabel(c.slots);
-          const committed = [...new Set(c.slots.map((s) => commitmentPrice(s.tuition)).filter((p): p is number => p != null))];
           return (
             <article key={c.name} className="relative overflow-hidden rounded-3xl border border-line bg-white p-6 sm:p-8">
               <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${a.bar}`} />
@@ -41,7 +40,6 @@ export function ProgramClasses({ cards }: { cards: ProgramCard[] }) {
                 <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${a.pill}`}>{c.ages}</span>
                 {c.length && <span className="flex items-center gap-1 rounded-full bg-[#f1f2f8] px-3 py-1 text-xs font-extrabold text-muted"><Clock aria-hidden className="h-3 w-3" />{c.length}</span>}
                 {price && <span className="rounded-full bg-[#f1f2f8] px-3 py-1 text-xs font-extrabold text-navy">{price}</span>}
-                {committed.length === 1 && <span className="rounded-full bg-lime/40 px-3 py-1 text-xs font-extrabold text-navy">${committed[0]}/month with a {COMMITMENT.months}-month commitment</span>}
                 {c.invite && <span className="rounded-full bg-navy px-3 py-1 text-xs font-extrabold text-white">Invite / evaluation</span>}
               </div>
               {c.about && <p className="mt-3 max-w-2xl leading-relaxed text-ink">{c.about}</p>}

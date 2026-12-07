@@ -38,12 +38,12 @@ export const REGISTRATION_FEE = "$50";
 
 /**
  * Commitment pricing: sign up for 6 months and pay less each month.
+ * Only shown as one line at the top of the pricing page; class prices everywhere
+ * else are the regular month-to-month price.
  * Keyed by the regular monthly price from Jackrabbit → the committed price.
  * $106 is the one-hour class price.
  */
 export const COMMITMENT = { months: 6, prices: { 106: 90 } as Record<number, number> };
-/** The 6-month commitment price for a class, or null if there isn't one. */
-export const commitmentPrice = (tuition: number | null) => (tuition != null ? COMMITMENT.prices[tuition] ?? null : null);
 
 export const POLICIES = [
   "Every new student starts with a no-risk first day. Not the right fit? Tell us within 24 hours of the first class and you won't be charged.",

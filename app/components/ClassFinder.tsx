@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarDays, DollarSign, UserRound, X } from "lucide-react";
 import type { AgeBand, FinderProgram, SiteClass } from "../lib/classes";
-import { COMMITMENT, REGISTRATION_FEE, commitmentPrice } from "../lib/site";
+import { REGISTRATION_FEE } from "../lib/site";
 import { TrialForm } from "./TrialForm";
 import { NoRiskLink } from "./NoRiskLink";
 
@@ -179,9 +179,6 @@ function FinderCard({ c, isOpen, full, onRequest, children }: { c: SiteClass; is
         <p className="flex items-center gap-2 font-bold text-ink"><CalendarDays aria-hidden className="h-4 w-4 text-navy" />{when(c)}</p>
         <p className="mt-1.5 flex items-center gap-2 text-muted"><UserRound aria-hidden className="h-4 w-4" />{c.coach ? `Coach ${c.coach}` : "Coach to be announced"}</p>
         {c.tuition != null && <p className="mt-1.5 flex items-center gap-2 text-muted"><DollarSign aria-hidden className="h-4 w-4" />${c.tuition} a month, billed monthly</p>}
-        {commitmentPrice(c.tuition) != null && (
-          <p className="mt-1.5 rounded-xl bg-aqua-tint px-3 py-2 text-sm font-bold text-navy">Save: ${commitmentPrice(c.tuition)}/month with a {COMMITMENT.months}-month commitment</p>
-        )}
         <Spots c={c} />
         <div className="mt-auto pt-5">
           {full ? (

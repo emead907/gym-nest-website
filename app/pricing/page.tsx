@@ -5,7 +5,7 @@ import { Cta } from "../components/Cta";
 import { JsonLd } from "../components/JsonLd";
 import { NoRiskLink } from "../components/NoRiskLink";
 import { getClasses, getPasses, type SiteClass } from "../lib/classes";
-import { CAMP, COMMITMENT, KNO, OPEN_PLAY, commitmentPrice, PARTY, POLICIES, PRESCHOOL, PROGRAMS, PROGRAM_KEYS, REGISTRATION_FEE, programPath } from "../lib/site";
+import { CAMP, COMMITMENT, KNO, OPEN_PLAY, PARTY, POLICIES, PRESCHOOL, PROGRAMS, PROGRAM_KEYS, REGISTRATION_FEE, programPath } from "../lib/site";
 import { breadcrumbSchema, graph, pageMeta } from "../lib/seo";
 
 export const revalidate = 600;
@@ -27,8 +27,7 @@ function tuitionRows(classes: SiteClass[]) {
   }
   return [...by.values()].map((r) => {
     const p = [...r.prices].sort((a, b) => a - b);
-    const committed = [...new Set(p.map(commitmentPrice).filter((x): x is number => x != null))];
-    return { ...r, price: p.length === 1 ? `$${p[0]}` : `$${p[0]}–$${p[p.length - 1]}`, low: p[0], committed: committed.length === 1 ? committed[0] : null };
+    return { ...r, price: p.length === 1 ? `$${p[0]}` : `$${p[0]}–$${p[p.length - 1]}`, low: p[0] };
   });
 }
 
@@ -81,7 +80,6 @@ export default async function Pricing() {
                     <span><span className="font-extrabold text-ink">{r.name}</span> <span className="text-sm text-muted">· {r.ages}</span></span>
                     <span className="shrink-0 text-right">
                       <span className="font-display text-xl font-semibold text-navy">{r.price}<span className="text-sm font-bold text-muted">/mo</span></span>
-                      {r.committed != null && <span className="block text-xs font-extrabold text-orchid-dark">${r.committed}/mo with {COMMITMENT.months}-month commitment</span>}
                     </span>
                   </li>
                 ))}
