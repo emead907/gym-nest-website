@@ -60,7 +60,7 @@ export default async function Pricing() {
         </ul>
         <div className="mt-4 space-y-2">
           <p className="text-sm text-muted">See each program&rsquo;s page for class times: <Link href="/classes" className="font-extrabold text-navy underline-offset-4 hover:underline">find a class →</Link></p>
-          <p className="text-sm text-muted">Intermediate, Advanced and team classes are placed by coaches; ask the front desk for those rates.</p>
+          <p className="text-sm text-muted">Advanced and team classes are placed by coaches; ask the front desk for those rates.</p>
         </div>
 
         <h2 className="mt-14 font-display text-3xl font-bold text-navy">Events, camps & preschool</h2>
