@@ -5,3 +5,7 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# iCloud Drive placeholders and Finder/iCloud duplicate copies ("file 2.ts")
+*.icloud
+* [0-9].*
