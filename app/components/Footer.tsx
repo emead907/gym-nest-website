@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Logo } from "./Logo";
-import { EVENT_TITLES, GYM, PHONE, PHONE_HREF, PROGRAMS, PROGRAM_KEYS, SOCIAL, eventPath, programPath, type EventKey } from "../lib/site";
+import { EVENT_TITLES, GYM, OTHER_GYM, PHONE, PHONE_HREF, PROGRAMS, PROGRAM_KEYS, SOCIAL, eventPath, programPath, type EventKey } from "../lib/site";
 
 export function Footer() {
   return (
@@ -56,6 +57,12 @@ export function Footer() {
             <li><Link href="/contact" className="hover:underline">Contact</Link></li>
           </ul>
         </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-4 py-5 text-center sm:px-6">
+          <span className="font-bold text-white">Looking for classes in {OTHER_GYM.town}?</span>{" "}
+          <a href={OTHER_GYM.url} className="inline-flex items-center gap-1 font-extrabold text-aqua underline-offset-4 hover:underline">Visit {OTHER_GYM.name}<ArrowRight aria-hidden className="h-4 w-4" /></a>
+        </p>
       </div>
       <p className="border-t border-white/10 py-5 text-center text-sm">© {new Date().getFullYear()} The Gym Nest Activity Center · Nampa, Idaho</p>
     </footer>
