@@ -43,6 +43,14 @@ export const REGISTRATION_FEE = "$50";
  * Keyed by the regular monthly price from Jackrabbit → the committed price.
  * $106 is the one-hour class price.
  */
+/**
+ * Pricing page only: show this monthly price for a class instead of the range
+ * from Jackrabbit. Use while Jackrabbit has a wrong price on some sessions;
+ * remove the entry once Jackrabbit is fixed.
+ * (Kids Rec: the Wednesday 1:00 and 2:00 PM sessions say $88 in Jackrabbit but are $106.)
+ */
+export const PRICE_OVERRIDES: Record<string, number> = { "Kids Rec": 106 };
+
 export const COMMITMENT = { months: 6, prices: { 106: 90 } as Record<number, number> };
 
 export const POLICIES = [
