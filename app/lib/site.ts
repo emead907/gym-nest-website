@@ -51,7 +51,7 @@ export const REGISTRATION_FEE = "$50";
 export const TUITION: { label: string; price: number; classes: string }[] = [
   { label: "45-minute classes", price: 88, classes: "Happy Hoppers, Tiny Tumblers, Mini Ninja Turtles" },
   { label: "60-minute classes", price: 106, classes: "Rockin' Rollers, Kids Rec, Ninja Turtles, Beginning Tumbling, Cheer Rec" },
-  { label: "75-minute classes", price: 120, classes: "Ninjas" },
+  { label: "75-minute classes", price: 120, classes: "Ninjas, Intermediate" },
   { label: "Homeschool classes", price: 88, classes: "Daytime gymnastics and ninja for homeschool families" },
 ];
 
