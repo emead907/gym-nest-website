@@ -32,9 +32,9 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: { eyebrow?
 export function Decor() {
   return (
     <svg aria-hidden className="pointer-events-none absolute -right-16 bottom-0 h-56 w-[30rem] opacity-60 sm:right-0" viewBox="0 0 480 220">
-      <path d="M20 170 L440 120 M60 120 L420 190 M120 200 L400 150 M200 95 L470 175" stroke="#97e2e3" strokeWidth="18" strokeLinecap="round" fill="none" />
-      <circle cx="430" cy="60" r="10" fill="#96fa5f" />
-      <circle cx="380" cy="30" r="6" fill="#da64ea" />
+      <path d="M20 170 L440 120 M60 120 L420 190 M120 200 L400 150 M200 95 L470 175" stroke="#47eae5" strokeWidth="18" strokeLinecap="round" fill="none" />
+      <circle cx="430" cy="60" r="10" fill="#abe50a" />
+      <circle cx="380" cy="30" r="6" fill="#ff55f4" />
     </svg>
   );
 }

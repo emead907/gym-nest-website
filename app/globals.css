@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #23265c;
+  --foreground: #101a5c;
 }
 
 /* The Gym Nest brand: navy wordmark, orchid and aqua figures, lime nest.
@@ -10,17 +10,20 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: #2c3070;
-  --color-navy-dark: #1f2152;
-  --color-ink: #23265c;
-  --color-muted: #4b4e7e;
-  --color-orchid: #da64ea;
-  --color-orchid-dark: #9c2fae;
-  --color-orchid-tint: #f8eafb;
-  --color-aqua: #97e2e3;
-  --color-aqua-tint: #e3f6f6;
-  --color-line: #cbeaea;
-  --color-lime: #96fa5f;
+  /* Brand colors from The Gym Nest Brand Guidelines. The -dark, -tint and ink/muted
+     shades are derived from them so small text stays easy to read. */
+  --color-navy: #0c1f7a;
+  --color-navy-dark: #081556;
+  --color-ink: #101a5c;
+  --color-muted: #4a5290;
+  --color-orchid: #ff55f4;
+  --color-orchid-dark: #a3108f;
+  --color-orchid-tint: #ffeafd;
+  --color-aqua: #47eae5;
+  --color-aqua-tint: #e6fbfa;
+  --color-line: #bdefed;
+  --color-lime: #abe50a;
+  --color-orange: #ff4e00;
   --color-amber: #8a5a00;
   --color-full: #9a3412;
   --font-sans: var(--font-nunito);
@@ -33,4 +36,4 @@ body {
   color: var(--foreground);
   font-family: var(--font-nunito), system-ui, sans-serif;
 }
-:focus-visible { outline: 3px solid #da64ea; outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid #ff55f4; outline-offset: 2px; border-radius: 6px; }
