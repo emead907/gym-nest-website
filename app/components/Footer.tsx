@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="bg-navy text-[#dcddf6]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo light />
+          <Logo light className="h-20 w-auto" />
           <p className="mt-4 max-w-xs">Gymnastics, ninja, tumbling, cheer, preschool, open play and birthday parties for kids 18 months and up.</p>
           <address className="mt-4 not-italic">
             <a href={GYM.mapsUrl} className="hover:underline">{GYM.street}<br />{GYM.city}, {GYM.region} {GYM.zip}</a>
