@@ -75,7 +75,7 @@ export function Header() {
       </div>
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3 sm:px-6">
         <Link href="/" aria-label="The Gym Nest Nampa home" className="mr-auto lg:mr-2" onClick={close}>
-          <Logo />
+          <Logo preload />
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 text-[15px] font-extrabold text-ink lg:flex">

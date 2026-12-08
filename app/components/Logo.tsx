@@ -1,16 +1,19 @@
-/** Text wordmark in the brand colors. Swap for the real logo file when there's a clean version. */
-export function Logo({ light = false }: { light?: boolean }) {
+import Image from "next/image";
+import logoColor from "../images/logo-color.png";
+import logoWhite from "../images/logo-white.png";
+
+/**
+ * The Gym Nest logo. `light` uses the white-lettered version for dark backgrounds.
+ * To update it, replace app/images/logo-color.png and logo-white.png (keep the names).
+ */
+export function Logo({ light = false, preload = false, className = "h-14 w-auto sm:h-16 lg:h-[72px]" }: { light?: boolean; preload?: boolean; className?: string }) {
   return (
-    <span className="flex flex-col leading-none">
-      <span className={`font-display text-[26px] font-bold tracking-wide ${light ? "text-white" : "text-navy"}`}>
-        The <span className={light ? "text-aqua" : "text-orchid-dark"}>Gym</span> Nest
-      </span>
-      <span className="mt-0.5 flex items-center gap-2">
-        <span className={`font-display text-[13px] font-semibold ${light ? "text-aqua-tint" : "text-navy"}`}>activity center</span>
-        <svg aria-hidden width="46" height="10" viewBox="0 0 46 10">
-          <path d="M1 7 L44 2 M3 2 L42 8 M10 9 L38 4" stroke={light ? "#97e2e3" : "#97e2e3"} strokeWidth="2.4" strokeLinecap="round" fill="none" />
-        </svg>
-      </span>
-    </span>
+    <Image
+      src={light ? logoWhite : logoColor}
+      alt="The Gym Nest Activity Center"
+      preload={preload}
+      sizes="240px"
+      className={className}
+    />
   );
 }
