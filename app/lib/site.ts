@@ -30,7 +30,7 @@ export const GYM = {
   zip: "83686",
   email: "thegymnestnampa@gmail.com",
   /** Where website requests are emailed (front desk). */
-  notifyEmail: "emead907@gmail.com", // TESTING: switch back to the gym's email after testing
+  notifyEmail: "thegymnestnampa@gmail.com",
   /** Nearby towns families drive in from (used in page copy for local search). */
   serves: ["Nampa", "Caldwell", "Kuna", "Middleton", "Meridian"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Gym+Nest+849+S+Rising+Sun+Dr+Nampa+ID+83686",
