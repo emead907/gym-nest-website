@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { s, sendToHub } from "../../lib/hub";
-import { PARTY } from "../../lib/site";
+import { s, sendToHub, sendToZapier } from "../../lib/hub";
+import { GYM, PARTY } from "../../lib/site";
 
-/** Birthday party requests → the Hub's Nampa party board. */
+/** Birthday party requests → the Hub's Nampa party board, and emailed to the front desk through Zapier. */
 export async function POST(req: NextRequest) {
   const data = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   if (!data) return NextResponse.json({ error: "Bad request" }, { status: 400 });
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const date = s(data.partyDate, 20);
   if (PARTY.blockedDates.includes(date)) return NextResponse.json({ error: "That date is booked." }, { status: 422 });
 
-  const result = await sendToHub({
+  const hubPayload = {
     kind: "party",
     id: `web-party-${Date.now()}`,
     parent: s(data.parent),
@@ -26,6 +26,33 @@ export async function POST(req: NextRequest) {
     num_children: s(data.numChildren),
     theme: s(data.theme),
     comments: s(data.comments, 1000),
-  });
-  return result.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Could not send" }, { status: 502 });
+  };
+
+  // Also email the front desk (Zapier), so a party request is never missed.
+  const when = [date, s(data.timeSlot)].filter(Boolean).join(", ");
+  const summary = [
+    `Parent: ${hubPayload.parent}`,
+    hubPayload.email && `Email: ${hubPayload.email}`,
+    hubPayload.phone && `Phone: ${hubPayload.phone}`,
+    hubPayload.child && `Birthday child: ${hubPayload.child}${hubPayload.child_age ? ` (turning ${hubPayload.child_age})` : ""}`,
+    when && `Date: ${when}`,
+    hubPayload.num_children && `Number of kids: ${hubPayload.num_children}`,
+    hubPayload.theme && `Color / theme: ${hubPayload.theme}`,
+    hubPayload.comments && `\nComments: ${hubPayload.comments}`,
+  ].filter(Boolean).join("\n");
+
+  const [hub, zap] = await Promise.all([
+    sendToHub(hubPayload),
+    sendToZapier({
+      kind: "party",
+      subject: `Birthday party request: ${hubPayload.child || hubPayload.parent}${when ? `, ${when}` : ""}`,
+      summary,
+      email: hubPayload.email,
+      phone: hubPayload.phone,
+      location: GYM.name,
+      gymEmail: GYM.notifyEmail,
+      submittedAt: new Date().toISOString(),
+    }),
+  ]);
+  return hub.ok || zap ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Could not send" }, { status: 502 });
 }
