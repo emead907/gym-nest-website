@@ -7,7 +7,7 @@ import { Cta } from "../../components/Cta";
 import { JsonLd } from "../../components/JsonLd";
 import { PartyForm } from "../../components/PartyForm";
 import { getPasses } from "../../lib/classes";
-import { EVENT_TITLES, GYM, KNO, OPEN_PLAY, PARENT_PORTAL_URL, PARTY, PHONE, eventPath, type EventKey } from "../../lib/site";
+import { EVENT_TITLES, GYM, KNO, OPEN_PLAY, PARENT_PORTAL_URL, PARTY, PHONE, eventPath, upcomingKnoDates, type EventKey } from "../../lib/site";
 import { breadcrumbSchema, faqSchema, graph, pageMeta, serviceSchema } from "../../lib/seo";
 
 export const revalidate = 600;
@@ -92,7 +92,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
       {event === "kids-night-out" && (
         <Details
-          rows={[["When", KNO.when], ["Time", KNO.time], ["Ages", "4–12, potty trained"], ["Price", `${KNO.price}. Register ahead of time.`], ["Includes", KNO.includes], ["Food", "Kids with food sensitivities can bring their own food and drinks."]]}
+          rows={[["When", KNO.when], ["Upcoming dates", upcomingKnoDates().join(" · ") || "New dates coming soon. Check the parent portal."], ["Time", KNO.time], ["Ages", "4–12, potty trained"], ["Price", `${KNO.price}. Register ahead of time.`], ["Includes", KNO.includes], ["Food", "Kids with food sensitivities can bring their own food and drinks."]]}
           actions={[{ href: PARENT_PORTAL_URL, label: "Register in the parent portal" }]}
         />
       )}

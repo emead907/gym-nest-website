@@ -99,6 +99,16 @@ function cleanName(n: string) {
   return n.replace(/\s+/g, " ").replace(/\.$/, "").replace(/^Beg\. /i, "Beginning ").replace(/^Mini Ninja Turtle$/i, "Mini Ninja Turtles").trim();
 }
 
+/**
+ * Coach's first name only. Many coaches are minors, so the site never shows last names.
+ * Handles "First Last" and "Last, First" from Jackrabbit.
+ */
+function firstName(full: string): string {
+  const name = full.replace(/\s+/g, " ").trim();
+  const first = name.includes(",") ? name.split(",")[1] ?? "" : name;
+  return first.trim().split(" ")[0] ?? "";
+}
+
 function toSiteClass(c: FeedClass): SiteClass | null {
   const name = cleanName(c.name);
   if (HIDE.test(name) || !isNampa(c.location) || !c.days.length) return null;
@@ -107,7 +117,7 @@ function toSiteClass(c: FeedClass): SiteClass | null {
   return {
     id: c.id, name, program: programOf(name, c.category),
     days: c.days, start: c.start, end: c.end, ages: cat.ages, bands: cat.bands, parentAndMe: !!cat.parentAndMe,
-    coach: (c.instructors[0] ?? "").replace(/\s+/g, " ").trim(),
+    coach: firstName(c.instructors[0] ?? ""),
     openings: c.openings == null ? null : Math.max(0, c.openings), max: c.max,
     tuition: c.tuition && c.tuition > 0 ? c.tuition : null,
     regLink: regLinkFor(c.id),
