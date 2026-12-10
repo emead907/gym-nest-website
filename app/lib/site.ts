@@ -189,7 +189,7 @@ export const PROGRAM_KEYS = Object.keys(PROGRAMS) as ProgramKey[];
 export type EventKey = "birthday-parties" | "open-play" | "kids-night-out";
 
 export const PARTY = {
-  price: "$265 for up to 10 kids · $10 each additional child · add 30 minutes for $50",
+  price: "$299 for up to 10 kids · $10 each additional child · add 30 minutes for $50",
   includes: [
     "1.5 hours: an hour in the gym, 30 minutes in the party room",
     "A party host for up to 20 kids",
@@ -207,9 +207,24 @@ export const PARTY = {
   ] as string[],
 };
 
-export const OPEN_PLAY = { when: "Monday – Wednesday, 9:30 AM – 12:30 PM", ages: "Ages 6 and under", price: "$13 per child", pass: "10-visit punch pass: $110" };
+export const OPEN_PLAY = { when: "Monday – Thursday, 9:30 AM – 12:30 PM", ages: "Ages 6 and under", price: "$13 per child", pass: "10-visit punch pass: $110" };
 
-export const KNO = { when: "Fridays (see the event calendar for dates)", time: "5:30 – 8:00 PM", price: "$25 per child", includes: "A monthly theme, gym time, a raffle and a pizza party. Dress in the theme to enter the prize raffle!" };
+export const KNO = {
+  when: "One Friday a month",
+  time: "5:30 – 8:00 PM",
+  price: "$30 per child",
+  includes: "A monthly theme, gym time, a raffle and a pizza party. Dress in the theme to enter the prize raffle!",
+  /** Kids Night Out dates, "YYYY-MM-DD". Past dates hide themselves. Add next year's dates here. */
+  dates: ["2027-01-08", "2027-02-05", "2027-03-05", "2027-04-02", "2027-05-07", "2027-06-04", "2027-07-09", "2027-08-06", "2027-09-10", "2027-10-01", "2027-11-05", "2027-12-03"],
+};
+
+/** Upcoming Kids Night Out dates (today or later, Idaho time), formatted like "Fri, Jan 8". */
+export function upcomingKnoDates(): string[] {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Boise" });
+  return KNO.dates
+    .filter((d) => d >= today)
+    .map((d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }));
+}
 
 // ─── Camps & preschool ───────────────────────────────────────────────────────
 
