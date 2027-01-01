@@ -20,5 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/careers", 0.5, "monthly"),
     page("/policies", 0.4, "monthly"),
     page("/faq", 0.5, "monthly"),
+    page("/privacy-policy", 0.2, "yearly"),
+    page("/sms-terms", 0.2, "yearly"),
   ];
 }
