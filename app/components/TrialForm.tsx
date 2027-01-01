@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { PHONE } from "../lib/site";
 import { Honeypot } from "./Honeypot";
@@ -86,8 +87,12 @@ export function TrialForm({ req, tone = "light" }: { req: TrialRequest; tone?: "
       <label className={label}>Child&rsquo;s birthday<input name="childBirthday" type="date" required className={field} /></label>
       <label className={label}>Zip code<input name="zip" inputMode="numeric" required autoComplete="postal-code" className={field} /></label>
       <label className={`flex items-center gap-3 text-sm sm:col-span-2 ${dark ? "" : "text-ink"}`}>
-        <input name="smsOptIn" type="checkbox" className="h-5 w-5 accent-orchid" />
-        Text me about this class. Msg &amp; data rates may apply. Reply STOP to opt out.
+        {/* Carriers check this wording when they approve the gym to text. Keep the box unchecked by default. */}
+        <input name="smsOptIn" type="checkbox" className="h-5 w-5 shrink-0 accent-orchid" />
+        <span>
+          I agree to get texts from The Gym Nest Nampa about my request (class openings, first-day reminders and follow-ups). Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Optional, not required to sign up. See our{" "}
+          <Link href="/privacy-policy" target="_blank" className="underline">Privacy Policy</Link> and <Link href="/sms-terms" target="_blank" className="underline">Text Message Terms</Link>.
+        </span>
       </label>
       <Honeypot />
       <button

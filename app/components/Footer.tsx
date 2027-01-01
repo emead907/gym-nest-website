@@ -64,7 +64,13 @@ export function Footer() {
           <a href={OTHER_GYM.url} className="inline-flex items-center gap-1 font-extrabold text-aqua underline-offset-4 hover:underline">Visit {OTHER_GYM.name}<ArrowRight aria-hidden className="h-4 w-4" /></a>
         </p>
       </div>
-      <p className="border-t border-white/10 py-5 text-center text-sm">© {new Date().getFullYear()} The Gym Nest Activity Center · Nampa, Idaho</p>
+      <div className="border-t border-white/10 px-4 py-5 text-center text-sm">
+        <p>© {new Date().getFullYear()} The Gym Nest Activity Center · Nampa, Idaho</p>
+        <p className="mt-2 flex justify-center gap-4">
+          <Link href="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>
+          <Link href="/sms-terms" className="underline hover:text-white">Text Message Terms</Link>
+        </p>
+      </div>
     </footer>
   );
 }
